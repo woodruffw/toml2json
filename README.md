@@ -134,3 +134,11 @@ Produces:
 ```
 
 Amazing. What more could you want? Hopefully nothing, because it will never do anything else.
+
+### Non-finite floating-point values
+
+JSON does not support non-finite numbers. TOML values such as `inf`, `+inf`,
+`-inf`, `nan`, `+nan`, and `-nan` are converted to JSON `null`, including
+inside arrays and tables. This is a lossy conversion: it succeeds without
+a warning, but the original floating-point value cannot be recovered from
+the JSON output.
